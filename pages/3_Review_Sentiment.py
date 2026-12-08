@@ -24,12 +24,10 @@ analyzer = SentimentIntensityAnalyzer()
 
 
 def analyse_sentiment(text):
-
     score = analyzer.polarity_scores(str(text))["compound"]
 
     if score >= 0.05:
         return "Positive", score
-
     elif score <= -0.05:
         return "Negative", score
 
@@ -66,7 +64,6 @@ col3.metric("Negative", negative)
 col4.metric("Neutral", neutral)
 
 if total > 0:
-
     sentiment_data = pd.DataFrame({
         "Sentiment": ["Positive", "Negative", "Neutral"],
         "Count": [positive, negative, neutral]
@@ -98,21 +95,16 @@ if total > 0:
     st.subheader("Overall Customer Feedback")
 
     if positive_percentage >= 60:
-
         st.success(
             "Customers generally have a positive opinion "
             "of this restaurant."
         )
-
     elif positive_percentage >= 40:
-
         st.info(
             "Customer opinions are mixed. "
             "There is room for improvement."
         )
-
     else:
-
         st.warning(
             "Customer feedback needs attention. "
             "The restaurant should investigate negative reviews."

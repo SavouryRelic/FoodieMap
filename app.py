@@ -45,8 +45,7 @@ ambience = st.sidebar.selectbox(
 )
 
 budget = st.sidebar.slider(
-    "Maximum Budget (AED)",
-    10, 200, 120
+    "Maximum Budget (AED)", 10, 200, 120
 )
 
 all_facilities = sorted({
@@ -65,37 +64,25 @@ facility = st.sidebar.selectbox(
 def recommend_restaurants(
     data, cuisine, area, ambience, budget, facility
 ):
-
     results = data.copy()
 
     def calculate_score(row):
-
         score = 0
-
-        # Cuisine: 25%
 
         if cuisine == "Any" or row["cuisine"].lower() == cuisine.lower():
             score += 25
 
-        # Location: 15%
-
         if area == "Any" or row["area"].lower() == area.lower():
             score += 15
 
-        # Ambience: 15%
-
         if ambience == "Any" or row["ambience"].lower() == ambience.lower():
             score += 15
-
-        # Budget: 20%
 
         if row["price"] <= budget:
             score += 20
         else:
             penalty = ((row["price"] - budget) / budget) * 20
             score += max(0, 20 - penalty)
-
-        # Facilities: 10%
 
         facilities = [
             item.strip().lower()
@@ -104,8 +91,6 @@ def recommend_restaurants(
 
         if facility == "Any" or facility.lower() in facilities:
             score += 10
-
-        # Rating: 15%
 
         score += (float(row["rating"]) / 5) * 15
 
@@ -127,9 +112,7 @@ recommendations = recommend_restaurants(
 st.subheader("Your Recommended Restaurants")
 
 for _, restaurant in recommendations.iterrows():
-
     with st.container(border=True):
-
         st.subheader(restaurant["name"])
 
         col1, col2, col3 = st.columns(3)
